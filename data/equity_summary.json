@@ -1,0 +1,563 @@
+{
+  "overall": {
+    "total_routes": 240,
+    "total_schools": 59,
+    "mean_canopy_pct": 0.9,
+    "pct_high_exposure": 100.0,
+    "pct_adequate_shade": 0.0,
+    "median_canopy_pct": 0.0,
+    "std_canopy_pct": 2.58
+  },
+  "school_summary": [
+    {
+      "school_name": "Acton Academy",
+      "avg_canopy": 0.0,
+      "min_canopy": 0.0,
+      "max_canopy": 0.0,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.12
+    },
+    {
+      "school_name": "American Youthworks Charter School",
+      "avg_canopy": 0.0,
+      "min_canopy": 0.0,
+      "max_canopy": 0.0,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.58
+    },
+    {
+      "school_name": "Austin Achieve Public School (charter)",
+      "avg_canopy": 0.0,
+      "min_canopy": 0.0,
+      "max_canopy": 0.0,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.33
+    },
+    {
+      "school_name": "Austin Achieve Public Schools - Manor Campus",
+      "avg_canopy": 0.0,
+      "min_canopy": 0.0,
+      "max_canopy": 0.0,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.45
+    },
+    {
+      "school_name": "Austin Can Academy",
+      "avg_canopy": 0.0,
+      "min_canopy": 0.0,
+      "max_canopy": 0.0,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.02
+    },
+    {
+      "school_name": "Austin Jiu-Jitsu",
+      "avg_canopy": 0.0,
+      "min_canopy": 0.0,
+      "max_canopy": 0.0,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 6.75
+    },
+    {
+      "school_name": "Barron Elementary School",
+      "avg_canopy": 0.0,
+      "min_canopy": 0.0,
+      "max_canopy": 0.0,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.85
+    },
+    {
+      "school_name": "Baty Elementary School",
+      "avg_canopy": 0.0,
+      "min_canopy": 0.0,
+      "max_canopy": 0.0,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 6.05
+    },
+    {
+      "school_name": "Blazier Intermediate School",
+      "avg_canopy": 0.0,
+      "min_canopy": 0.0,
+      "max_canopy": 0.0,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.42
+    },
+    {
+      "school_name": "Canyon Creek Elementary School",
+      "avg_canopy": 0.0,
+      "min_canopy": 0.0,
+      "max_canopy": 0.0,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.73
+    },
+    {
+      "school_name": "Cedar Park High School",
+      "avg_canopy": 0.0,
+      "min_canopy": 0.0,
+      "max_canopy": 0.0,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.62
+    },
+    {
+      "school_name": "Cedar Park Middle School",
+      "avg_canopy": 0.0,
+      "min_canopy": 0.0,
+      "max_canopy": 0.0,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.62
+    },
+    {
+      "school_name": "Chaparral Star Academy",
+      "avg_canopy": 0.0,
+      "min_canopy": 0.0,
+      "max_canopy": 0.0,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.42
+    },
+    {
+      "school_name": "Decker Middle School",
+      "avg_canopy": 0.0,
+      "min_canopy": 0.0,
+      "max_canopy": 0.0,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 8.6
+    },
+    {
+      "school_name": "Del Valle High School",
+      "avg_canopy": 0.0,
+      "min_canopy": 0.0,
+      "max_canopy": 0.0,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 4.82
+    },
+    {
+      "school_name": "Dr. General Garwood Marshall Middle School",
+      "avg_canopy": 0.0,
+      "min_canopy": 0.0,
+      "max_canopy": 0.0,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.0
+    },
+    {
+      "school_name": "Graham Elementary School",
+      "avg_canopy": 0.0,
+      "min_canopy": 0.0,
+      "max_canopy": 0.0,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.08
+    },
+    {
+      "school_name": "Harmony School of Endeavor - Austin",
+      "avg_canopy": 0.0,
+      "min_canopy": 0.0,
+      "max_canopy": 0.0,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.2
+    },
+    {
+      "school_name": "IDEA Pflugerville",
+      "avg_canopy": 0.0,
+      "min_canopy": 0.0,
+      "max_canopy": 0.0,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 6.38
+    },
+    {
+      "school_name": "Immanuel Lutheran Day School",
+      "avg_canopy": 0.0,
+      "min_canopy": 0.0,
+      "max_canopy": 0.0,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 6.7
+    },
+    {
+      "school_name": "KIPP",
+      "avg_canopy": 0.0,
+      "min_canopy": 0.0,
+      "max_canopy": 0.0,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 7.4
+    },
+    {
+      "school_name": "Le Cordon Bleu College of Culinary Arts Austin",
+      "avg_canopy": 0.0,
+      "min_canopy": 0.0,
+      "max_canopy": 0.0,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.3
+    },
+    {
+      "school_name": "Live Oak Elementary School",
+      "avg_canopy": 0.0,
+      "min_canopy": 0.0,
+      "max_canopy": 0.0,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.48
+    },
+    {
+      "school_name": "Newton Collins Elementary School",
+      "avg_canopy": 0.0,
+      "min_canopy": 0.0,
+      "max_canopy": 0.0,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.05
+    },
+    {
+      "school_name": "Noel Grisham Middle School",
+      "avg_canopy": 0.0,
+      "min_canopy": 0.0,
+      "max_canopy": 0.0,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.75
+    },
+    {
+      "school_name": "PACE",
+      "avg_canopy": 0.0,
+      "min_canopy": 0.0,
+      "max_canopy": 0.0,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.38
+    },
+    {
+      "school_name": "Park Crest Middle School",
+      "avg_canopy": 0.0,
+      "min_canopy": 0.0,
+      "max_canopy": 0.0,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 6.2
+    },
+    {
+      "school_name": "Pflugerville Middle School",
+      "avg_canopy": 0.0,
+      "min_canopy": 0.0,
+      "max_canopy": 0.0,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.47
+    },
+    {
+      "school_name": "Reilly Elementary School",
+      "avg_canopy": 0.0,
+      "min_canopy": 0.0,
+      "max_canopy": 0.0,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.03
+    },
+    {
+      "school_name": "Ridgetop Elementary School",
+      "avg_canopy": 0.0,
+      "min_canopy": 0.0,
+      "max_canopy": 0.0,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.43
+    },
+    {
+      "school_name": "Spicewood Elementary School",
+      "avg_canopy": 0.0,
+      "min_canopy": 0.0,
+      "max_canopy": 0.0,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.43
+    },
+    {
+      "school_name": "Spring Hill Elementary School",
+      "avg_canopy": 0.0,
+      "min_canopy": 0.0,
+      "max_canopy": 0.0,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.95
+    },
+    {
+      "school_name": "Strickland Christian School",
+      "avg_canopy": 0.0,
+      "min_canopy": 0.0,
+      "max_canopy": 0.0,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 4.92
+    },
+    {
+      "school_name": "Summit Christian Academy",
+      "avg_canopy": 0.0,
+      "min_canopy": 0.0,
+      "max_canopy": 0.0,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 8.65
+    },
+    {
+      "school_name": "Texas Empowerment Academy",
+      "avg_canopy": 0.0,
+      "min_canopy": 0.0,
+      "max_canopy": 0.0,
+      "num_routes": 8,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.95
+    },
+    {
+      "school_name": "Valley View Elementary School",
+      "avg_canopy": 0.0,
+      "min_canopy": 0.0,
+      "max_canopy": 0.0,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 7.12
+    },
+    {
+      "school_name": "Valor North Austin",
+      "avg_canopy": 0.0,
+      "min_canopy": 0.0,
+      "max_canopy": 0.0,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.22
+    },
+    {
+      "school_name": "Westlake High School",
+      "avg_canopy": 0.0,
+      "min_canopy": 0.0,
+      "max_canopy": 0.0,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.25
+    },
+    {
+      "school_name": "Wooten Elementary School",
+      "avg_canopy": 0.0,
+      "min_canopy": 0.0,
+      "max_canopy": 0.0,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 4.97
+    },
+    {
+      "school_name": "Mainspring School",
+      "avg_canopy": 0.07,
+      "min_canopy": 0.0,
+      "max_canopy": 0.14,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.02
+    },
+    {
+      "school_name": "Dolores School",
+      "avg_canopy": 0.16,
+      "min_canopy": 0.0,
+      "max_canopy": 0.65,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.19
+    },
+    {
+      "school_name": "Austin Christian Academy",
+      "avg_canopy": 0.22,
+      "min_canopy": 0.0,
+      "max_canopy": 0.89,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.86
+    },
+    {
+      "school_name": "Dobie Middle School",
+      "avg_canopy": 0.26,
+      "min_canopy": 0.0,
+      "max_canopy": 1.04,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.64
+    },
+    {
+      "school_name": "Austin Montessori School",
+      "avg_canopy": 0.42,
+      "min_canopy": 0.0,
+      "max_canopy": 0.88,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.4
+    },
+    {
+      "school_name": "Forest North Elementary School",
+      "avg_canopy": 0.57,
+      "min_canopy": 0.0,
+      "max_canopy": 2.27,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 6.66
+    },
+    {
+      "school_name": "Langford Elementary School",
+      "avg_canopy": 0.65,
+      "min_canopy": 0.0,
+      "max_canopy": 2.58,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.04
+    },
+    {
+      "school_name": "Pecan Springs Elementary School",
+      "avg_canopy": 0.68,
+      "min_canopy": 0.0,
+      "max_canopy": 1.41,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.96
+    },
+    {
+      "school_name": "Pleasant Hill Elementary School",
+      "avg_canopy": 0.72,
+      "min_canopy": 0.68,
+      "max_canopy": 0.75,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.04
+    },
+    {
+      "school_name": "BriteLites Acting Studio",
+      "avg_canopy": 0.93,
+      "min_canopy": 0.0,
+      "max_canopy": 3.7,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.67
+    },
+    {
+      "school_name": "San Jose School",
+      "avg_canopy": 1.4,
+      "min_canopy": 0.0,
+      "max_canopy": 5.61,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.4
+    },
+    {
+      "school_name": "Rosedale School",
+      "avg_canopy": 1.58,
+      "min_canopy": 0.0,
+      "max_canopy": 2.2,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.98
+    },
+    {
+      "school_name": "Travis Heights Elementary School",
+      "avg_canopy": 2.17,
+      "min_canopy": 1.24,
+      "max_canopy": 2.94,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.42
+    },
+    {
+      "school_name": "Sunset Valley Elementary School",
+      "avg_canopy": 3.11,
+      "min_canopy": 0.0,
+      "max_canopy": 6.95,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.11
+    },
+    {
+      "school_name": "LBJ Early College High School",
+      "avg_canopy": 3.29,
+      "min_canopy": 0.0,
+      "max_canopy": 5.95,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.12
+    },
+    {
+      "school_name": "Patton Elementary School",
+      "avg_canopy": 4.25,
+      "min_canopy": 2.59,
+      "max_canopy": 9.0,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 4.41
+    },
+    {
+      "school_name": "Gullett Elementary School",
+      "avg_canopy": 5.56,
+      "min_canopy": 2.02,
+      "max_canopy": 15.49,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.49
+    },
+    {
+      "school_name": "McCallum High School",
+      "avg_canopy": 8.0,
+      "min_canopy": 4.23,
+      "max_canopy": 9.96,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.15
+    },
+    {
+      "school_name": "Pickle Elementary School",
+      "avg_canopy": 8.73,
+      "min_canopy": 6.8,
+      "max_canopy": 11.09,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.13
+    },
+    {
+      "school_name": "Hill Elementary School",
+      "avg_canopy": 11.11,
+      "min_canopy": 6.48,
+      "max_canopy": 19.1,
+      "num_routes": 4,
+      "exposure_class": "High Exposure",
+      "avg_thermal_idx": 5.09
+    }
+  ],
+  "income_anova": {
+    "f_statistic": 1.485,
+    "p_value": 0.2182,
+    "significant": false,
+    "mean_canopy_by_quartile": {
+      "Q1 (Lowest)": 1.16,
+      "Q2": 0.79,
+      "Q3": 0.57,
+      "Q4 (Highest)": 0.52
+    }
+  },
+  "race_ttest": {
+    "t_statistic": -2.336,
+    "p_value": 0.0201,
+    "significant": true,
+    "mean_canopy_high_minority": 0.53,
+    "mean_canopy_low_minority": 1.12,
+    "canopy_gap_pct_points": 0.6
+  }
+}

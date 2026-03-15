@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Shade Deficit — Austin School Walking Routes</title>
+
+  <!-- MapLibre GL JS (open-source, no token required) -->
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+
+  <!-- Chart.js for equity charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-dark:    #0d1117;
+      --bg-panel:   #161b22;
+      --bg-card:    #1c2128;
+      --border:     #30363d;
+      --text-main:  #e6edf3;
+      --text-muted: #8b949e;
+      --accent:     #58a6ff;
+      --red:        #f85149;
+      --orange:     #e3b341;
+      --green:      #3fb950;
+      --purple:     #bc8cff;
+    }
+
+    html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg-dark); color: var(--text-main); }
+
+    /* ── Layout ── */
+    #app { display: flex; flex-direction: column; height: 100vh; }
+
+    header {
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+      z-index: 10;
+    }
+    header h1 { font-size: 1.1rem; font-weight: 700; color: var(--text-main); letter-spacing: -0.01em; }
+    header p  { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+    .header-logo { font-size: 1.6rem; }
+
+    .nav-tabs {
+      margin-left: auto;
+      display: flex;
+      gap: 4px;
+    }
+    .nav-tab {
+      background: none;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 5px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: all .15s;
+    }
+    .nav-tab.active, .nav-tab:hover {
+      border-color: var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+    .nav-tab.active { color: var(--accent); border-color: var(--accent); }
+
+    main { flex: 1; display: flex; overflow: hidden; position: relative; }
+
+    /* ── Map view ── */
+    #map-view { display: flex; width: 100%; height: 100%; }
+    #map { flex: 1; }
+
+    /* ── Sidebar ── */
+    #sidebar {
+      width: 320px;
+      flex-shrink: 0;
+      background: var(--bg-panel);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .sidebar-section {
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+    }
+    .sidebar-section h3 {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+
+    /* Legend */
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      margin-bottom: 6px;
+    }
+    .legend-swatch {
+      width: 28px; height: 6px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    /* Layer toggles */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+    }
+    .toggle { cursor: pointer; display: flex; align-items: center; gap: 6px; }
+    input[type=checkbox] { accent-color: var(--accent); width: 14px; height: 14px; }
+
+    /* Info panel */
+    #info-panel {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px;
+    }
+    #info-panel h3 {
+      font-size: 0.7rem; font-weight: 600; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px;
+    }
+
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .stat-card .value { font-size: 1.3rem; font-weight: 700; color: var(--accent); }
+    .stat-card .label { font-size: 0.68rem; color: var(--text-muted); margin-top: 2px; }
+
+    .exposure-bar { margin-bottom: 6px; }
+    .exposure-bar .label { display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 3px; }
+    .bar-bg { height: 6px; background: var(--bg-card); border-radius: 3px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 3px; transition: width 0.5s; }
+
+    .feature-detail {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+    }
+    .feature-detail h4 { font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; }
+    .detail-row { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px solid var(--border); }
+    .detail-row:last-child { border-bottom: none; }
+    .detail-key { color: var(--text-muted); }
+    .detail-val { font-weight: 600; }
+
+    /* ── Dashboard view ── */
+    #dashboard-view {
+      display: none;
+      width: 100%;
+      overflow-y: auto;
+      padding: 24px;
+      gap: 16px;
+    }
+    #dashboard-view.active { display: flex; flex-direction: column; }
+
+    .dash-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .dash-sub { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 20px; }
+
+    .dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 20px; }
+
+    .dash-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .dash-card h4 { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+    .big-number { font-size: 2rem; font-weight: 800; color: var(--accent); }
+    .big-label  { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+
+    .chart-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .chart-card h4 { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 14px; }
+
+    .equity-finding {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .equity-finding h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 8px; }
+    .equity-finding p  { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
+    .sig-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      margin-left: 8px;
+    }
+    .sig-true  { background: rgba(63,185,80,0.2); color: var(--green); }
+    .sig-false { background: rgba(139,148,158,0.15); color: var(--text-muted); }
+
+    /* Exposure badge */
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+    .badge-high { background: rgba(248,81,73,0.2); color: var(--red); }
+    .badge-mod  { background: rgba(227,179,65,0.2); color: var(--orange); }
+    .badge-ok   { background: rgba(63,185,80,0.2); color: var(--green); }
+
+    /* Loading overlay */
+    #loading {
+      position: fixed; inset: 0; background: var(--bg-dark);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 9999; gap: 16px;
+    }
+    #loading.hidden { display: none; }
+    .spinner {
+      width: 40px; height: 40px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    #loading p { color: var(--text-muted); font-size: 0.85rem; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-dark); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+    /* School table */
+    .school-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; }
+    .school-table th { color: var(--text-muted); text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--border); font-weight: 500; }
+    .school-table td { padding: 5px 8px; border-bottom: 1px solid var(--border); }
+    .school-table tr:hover td { background: var(--bg-card); }
+
+    @media (max-width: 768px) {
+      #sidebar { display: none; }
+      .nav-tabs { gap: 2px; }
+      .nav-tab { padding: 4px 10px; font-size: 0.72rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="loading">
+  <div class="spinner"></div>
+  <p>Loading Austin shade data…</p>
+</div>
+
+<div id="app">
+  <header>
+    <div class="header-logo">🌳</div>
+    <div>
+      <h1>The Shade Deficit</h1>
+      <p>Mapping tree canopy gaps along school walking routes · Austin, TX</p>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="showView('map')">Map</button>
+      <button class="nav-tab" onclick="showView('dashboard')">Dashboard</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ── MAP VIEW ── -->
+    <div id="map-view">
+      <div id="map"></div>
+      <div id="sidebar">
+
+        <!-- Legend -->
+        <div class="sidebar-section">
+          <h3>Canopy Coverage</h3>
+          <div class="legend-item"><div class="legend-swatch" style="background:#f85149"></div> High Exposure (&lt;25%)</div>
+          <div class="legend-item"><div class="legend-swatch" style="background:#e3b341"></div> Moderate Exposure (25–50%)</div>
+          <div class="legend-item"><div class="legend-swatch" style="background:#3fb950"></div> Adequate Shade (&gt;50%)</div>
+          <div class="legend-item" style="margin-top:8px"><div class="legend-swatch" style="background:#bc8cff"></div> Priority Planting Segments</div>
+          <div class="legend-item"><div style="width:28px;height:28px;border-radius:50%;background:#58a6ff;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">🏫</div> School</div>
+        </div>
+
+        <!-- Layers -->
+        <div class="sidebar-section">
+          <h3>Layers</h3>
+          <div class="toggle-row">
+            <label class="toggle"><input type="checkbox" id="toggle-routes" checked onchange="toggleLayer('routes-line', this.checked)"> Walking Routes</label>
+          </div>
+          <div class="toggle-row">
+            <label class="toggle"><input type="checkbox" id="toggle-segments" onchange="toggleLayer('segments-line', this.checked)"> 50-m Segments</label>
+          </div>
+          <div class="toggle-row">
+            <label class="toggle"><input type="checkbox" id="toggle-priority" onchange="toggleLayer('priority-line', this.checked)"> Priority Planting (Top 100)</label>
+          </div>
+          <div class="toggle-row">
+            <label class="toggle"><input type="checkbox" id="toggle-schools" checked onchange="toggleLayer('schools-circle', this.checked)"> Schools</label>
+          </div>
+          <div class="toggle-row">
+            <label class="toggle"><input type="checkbox" id="toggle-canopy" onchange="toggleLayer('canopy-fill', this.checked)"> Tree Canopy</label>
+          </div>
+        </div>
+
+        <!-- Info / stats -->
+        <div id="info-panel">
+          <h3>Overview</h3>
+          <div id="overview-stats">
+            <p style="color:var(--text-muted);font-size:0.8rem">Loading…</p>
+          </div>
+          <div id="feature-info" style="margin-top:14px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── DASHBOARD VIEW ── -->
+    <div id="dashboard-view">
+      <div class="dash-title">Shade Equity Analysis · Austin, TX</div>
+      <div class="dash-sub">School walking route canopy coverage and thermal exposure across the city</div>
+
+      <div class="dash-grid" id="kpi-grid"></div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+        <div class="chart-card">
+          <h4>Canopy Coverage Distribution</h4>
+          <canvas id="chart-exposure" height="180"></canvas>
+        </div>
+        <div class="chart-card">
+          <h4>Canopy by Income Quartile</h4>
+          <canvas id="chart-income" height="180"></canvas>
+        </div>
+      </div>
+
+      <div id="equity-cards" style="margin-bottom:16px"></div>
+
+      <div class="chart-card" style="margin-bottom:16px">
+        <h4>Schools by Average Route Canopy (Lowest → Highest)</h4>
+        <div style="overflow-x:auto">
+          <table class="school-table" id="school-table">
+            <thead>
+              <tr><th>School</th><th>Avg Canopy %</th><th>Routes</th><th>Exposure</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <h4>About This Analysis</h4>
+        <p style="font-size:0.8rem;color:var(--text-muted);line-height:1.6">
+          240 walking routes were generated via OSMnx across 59 Austin schools using the full
+          pedestrian street network. Tree canopy coverage was calculated from the City of Austin
+          Urban Forest Inventory (62,274 city-maintained trees). Each tree's crown radius was
+          estimated as 0.9 × trunk diameter (inches) in metres, then buffered. Routes were
+          buffered 5 m on each side; the canopy-to-corridor overlap fraction is the coverage %.
+          The Thermal Exposure Index combines walking time × canopy gap. Equity analysis uses
+          ACS 2022 5-year estimates spatially joined to 766 Travis County block groups via
+          Census TIGER Cartographic Boundary Files. Note: the inventory covers public trees only;
+          private residential canopy is not included, so coverage values reflect street-level
+          city-managed shade rather than total neighborhood canopy.
+        </p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+// ── State ────────────────────────────────────────────────────────────────────
+let mapInstance = null;
+let equityData = {};
+let routesData = null;
+
+// ── View switching ───────────────────────────────────────────────────────────
+function showView(view) {
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+
+  const mapView  = document.getElementById('map-view');
+  const dashView = document.getElementById('dashboard-view');
+
+  if (view === 'map') {
+    mapView.style.display = 'flex';
+    dashView.classList.remove('active');
+    if (mapInstance) mapInstance.resize();
+  } else {
+    mapView.style.display = 'none';
+    dashView.classList.add('active');
+  }
+}
+
+// ── Helpers ──────────────────────────────────────────────────────────────────
+function exposureColor(pct) {
+  if (pct < 25) return '#f85149';
+  if (pct < 50) return '#e3b341';
+  return '#3fb950';
+}
+
+function exposureBadge(cls) {
+  if (!cls) return '';
+  const map = {
+    'High Exposure':     'badge-high',
+    'Moderate Exposure': 'badge-mod',
+    'Adequate Shade':    'badge-ok',
+  };
+  return `<span class="badge ${map[cls] || ''}">${cls}</span>`;
+}
+
+function toggleLayer(layerId, visible) {
+  if (!mapInstance) return;
+  mapInstance.setLayoutProperty(layerId, 'visibility', visible ? 'visible' : 'none');
+}
+
+// ── Map Init ─────────────────────────────────────────────────────────────────
+function initMap() {
+  mapInstance = new maplibregl.Map({
+    container: 'map',
+    style: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
+    center: [-97.7431, 30.2672],
+    zoom: 11,
+  });
+
+  mapInstance.addControl(new maplibregl.NavigationControl(), 'top-left');
+  mapInstance.addControl(new maplibregl.ScaleControl({ unit: 'imperial' }), 'bottom-left');
+
+  mapInstance.on('load', () => loadAllData());
+}
+
+// ── Data Loading ─────────────────────────────────────────────────────────────
+async function loadAllData() {
+  try {
+    const [routesRes, segmentsRes, priorityRes, schoolsRes, equityRes, canopyRes] =
+      await Promise.allSettled([
+        fetch('data/routes.geojson').then(r => r.ok ? r.json() : null),
+        fetch('data/segments.geojson').then(r => r.ok ? r.json() : null),
+        fetch('data/top100_priority.geojson').then(r => r.ok ? r.json() : null),
+        fetch('data/schools.geojson').then(r => r.ok ? r.json() : null),
+        fetch('data/equity_summary.json').then(r => r.ok ? r.json() : {}),
+        fetch('data/canopy_sample.geojson').then(r => r.ok ? r.json() : null),
+      ]);
+
+    const routes   = routesRes.value;
+    const segments = segmentsRes.value;
+    const priority = priorityRes.value;
+    const schools  = schoolsRes.value;
+    equityData     = equityRes.value || {};
+    const canopy   = canopyRes.value;
+
+    routesData = routes;
+
+    if (canopy)   addCanopyLayer(canopy);
+    if (routes)   addRoutesLayer(routes);
+    if (segments) addSegmentsLayer(segments);
+    if (priority) addPriorityLayer(priority);
+    if (schools)  addSchoolsLayer(schools);
+
+    renderOverviewStats(routes, equityData);
+    renderDashboard(routes, equityData);
+
+    document.getElementById('loading').classList.add('hidden');
+  } catch (err) {
+    console.error(err);
+    document.getElementById('loading').querySelector('p').textContent = 'Error loading data.';
+  }
+}
+
+// ── Map Layers ────────────────────────────────────────────────────────────────
+function addCanopyLayer(geojson) {
+  mapInstance.addSource('canopy', { type: 'geojson', data: geojson });
+  mapInstance.addLayer({
+    id: 'canopy-fill',
+    type: 'fill',
+    source: 'canopy',
+    layout: { visibility: 'none' },
+    paint: { 'fill-color': '#3fb950', 'fill-opacity': 0.35 },
+  });
+}
+
+function addRoutesLayer(geojson) {
+  mapInstance.addSource('routes', { type: 'geojson', data: geojson });
+  mapInstance.addLayer({
+    id: 'routes-line',
+    type: 'line',
+    source: 'routes',
+    layout: { 'line-join': 'round', 'line-cap': 'round', visibility: 'visible' },
+    paint: {
+      'line-width': 2.5,
+      'line-color': [
+        'case',
+        ['<', ['get', 'canopy_pct'], 25], '#f85149',
+        ['<', ['get', 'canopy_pct'], 50], '#e3b341',
+        '#3fb950',
+      ],
+      'line-opacity': 0.85,
+    },
+  });
+
+  mapInstance.on('click', 'routes-line', (e) => {
+    const props = e.features[0].properties;
+    showFeatureDetail({
+      title: props.school_name,
+      rows: [
+        ['Canopy Coverage', `${props.canopy_pct?.toFixed(1)}%`],
+        ['Exposure Class', props.exposure_class],
+        ['Route Length', `${props.length_m?.toLocaleString()} m`],
+        ['Walk Time', `${props.walk_time_min} min`],
+        ['Thermal Exposure Index', props.thermal_exposure_idx?.toFixed(2)],
+      ],
+      badge: exposureBadge(props.exposure_class),
+    });
+  });
+  mapInstance.on('mouseenter', 'routes-line', () => mapInstance.getCanvas().style.cursor = 'pointer');
+  mapInstance.on('mouseleave', 'routes-line', () => mapInstance.getCanvas().style.cursor = '');
+}
+
+function addSegmentsLayer(geojson) {
+  mapInstance.addSource('segments', { type: 'geojson', data: geojson });
+  mapInstance.addLayer({
+    id: 'segments-line',
+    type: 'line',
+    source: 'segments',
+    layout: { 'line-join': 'round', 'line-cap': 'round', visibility: 'none' },
+    paint: {
+      'line-width': 3,
+      'line-color': [
+        'case',
+        ['<', ['get', 'canopy_pct'], 25], '#f85149',
+        ['<', ['get', 'canopy_pct'], 50], '#e3b341',
+        '#3fb950',
+      ],
+      'line-opacity': 0.9,
+    },
+  });
+
+  mapInstance.on('click', 'segments-line', (e) => {
+    const props = e.features[0].properties;
+    showFeatureDetail({
+      title: `Segment — ${props.school_name}`,
+      rows: [
+        ['Canopy Gap', `${props.canopy_gap?.toFixed(1)}%`],
+        ['Canopy Coverage', `${props.canopy_pct?.toFixed(1)}%`],
+        ['Segment Length', `${props.seg_length_m} m`],
+        ['Trees Needed', props.trees_needed],
+        ['Priority Score', `${props.priority_score?.toFixed(1)} / 100`],
+      ],
+      badge: exposureBadge(props.exposure_class),
+    });
+  });
+  mapInstance.on('mouseenter', 'segments-line', () => mapInstance.getCanvas().style.cursor = 'pointer');
+  mapInstance.on('mouseleave', 'segments-line', () => mapInstance.getCanvas().style.cursor = '');
+}
+
+function addPriorityLayer(geojson) {
+  mapInstance.addSource('priority', { type: 'geojson', data: geojson });
+  mapInstance.addLayer({
+    id: 'priority-line',
+    type: 'line',
+    source: 'priority',
+    layout: { 'line-join': 'round', 'line-cap': 'round', visibility: 'none' },
+    paint: {
+      'line-width': 5,
+      'line-color': '#bc8cff',
+      'line-opacity': 0.95,
+    },
+  });
+}
+
+function addSchoolsLayer(geojson) {
+  mapInstance.addSource('schools', { type: 'geojson', data: geojson });
+  mapInstance.addLayer({
+    id: 'schools-circle',
+    type: 'circle',
+    source: 'schools',
+    layout: { visibility: 'visible' },
+    paint: {
+      'circle-radius': 7,
+      'circle-color': '#58a6ff',
+      'circle-stroke-color': '#0d1117',
+      'circle-stroke-width': 2,
+    },
+  });
+
+  mapInstance.on('click', 'schools-circle', (e) => {
+    const props = e.features[0].properties;
+    showFeatureDetail({
+      title: props.school_name,
+      rows: [['Type', props.school_type || 'School']],
+      badge: '',
+    });
+  });
+  mapInstance.on('mouseenter', 'schools-circle', () => mapInstance.getCanvas().style.cursor = 'pointer');
+  mapInstance.on('mouseleave', 'schools-circle', () => mapInstance.getCanvas().style.cursor = '');
+}
+
+// ── Sidebar UI ────────────────────────────────────────────────────────────────
+function renderOverviewStats(routes, equity) {
+  const ov = equity.overall || {};
+  const features = routes?.features || [];
+  const canopyPcts = features.map(f => f.properties.canopy_pct).filter(v => v != null);
+  const meanCanopy = canopyPcts.length ? (canopyPcts.reduce((a, b) => a + b, 0) / canopyPcts.length) : 0;
+  const pctHigh = canopyPcts.filter(v => v < 25).length / (canopyPcts.length || 1) * 100;
+
+  const container = document.getElementById('overview-stats');
+  container.innerHTML = `
+    <div class="stat-grid" style="margin-bottom:12px">
+      <div class="stat-card">
+        <div class="value">${ov.total_routes ?? features.length}</div>
+        <div class="label">Walking Routes</div>
+      </div>
+      <div class="stat-card">
+        <div class="value">${ov.total_schools ?? '—'}</div>
+        <div class="label">Schools</div>
+      </div>
+      <div class="stat-card">
+        <div class="value" style="color:${exposureColor(meanCanopy)}">${meanCanopy.toFixed(1)}%</div>
+        <div class="label">Avg Canopy</div>
+      </div>
+      <div class="stat-card">
+        <div class="value" style="color:#f85149">${(ov.pct_high_exposure ?? pctHigh).toFixed(0)}%</div>
+        <div class="label">High Exposure</div>
+      </div>
+    </div>
+    <div style="margin-bottom:4px;font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em">Exposure Breakdown</div>
+    ${renderExposureBar(features)}
+  `;
+}
+
+function renderExposureBar(features) {
+  if (!features.length) return '';
+  const counts = { high: 0, mod: 0, ok: 0 };
+  features.forEach(f => {
+    const p = f.properties.canopy_pct;
+    if (p < 25) counts.high++;
+    else if (p < 50) counts.mod++;
+    else counts.ok++;
+  });
+  const total = features.length;
+  return `
+    <div class="exposure-bar">
+      <div class="label"><span style="color:#f85149">High</span><span>${((counts.high/total)*100).toFixed(0)}%</span></div>
+      <div class="bar-bg"><div class="bar-fill" style="width:${(counts.high/total)*100}%;background:#f85149"></div></div>
+    </div>
+    <div class="exposure-bar">
+      <div class="label"><span style="color:#e3b341">Moderate</span><span>${((counts.mod/total)*100).toFixed(0)}%</span></div>
+      <div class="bar-bg"><div class="bar-fill" style="width:${(counts.mod/total)*100}%;background:#e3b341"></div></div>
+    </div>
+    <div class="exposure-bar">
+      <div class="label"><span style="color:#3fb950">Adequate</span><span>${((counts.ok/total)*100).toFixed(0)}%</span></div>
+      <div class="bar-bg"><div class="bar-fill" style="width:${(counts.ok/total)*100}%;background:#3fb950"></div></div>
+    </div>
+  `;
+}
+
+function showFeatureDetail(info) {
+  const el = document.getElementById('feature-info');
+  el.innerHTML = `
+    <div class="feature-detail">
+      <h4>${info.title} ${info.badge}</h4>
+      ${info.rows.map(([k, v]) => `
+        <div class="detail-row">
+          <span class="detail-key">${k}</span>
+          <span class="detail-val">${v ?? '—'}</span>
+        </div>`).join('')}
+    </div>`;
+}
+
+// ── Dashboard ─────────────────────────────────────────────────────────────────
+function renderDashboard(routes, equity) {
+  const ov = equity.overall || {};
+  const features = routes?.features || [];
+  const canopyPcts = features.map(f => f.properties.canopy_pct).filter(v => v != null);
+  const meanCanopy = canopyPcts.length ? (canopyPcts.reduce((a,b)=>a+b,0)/canopyPcts.length) : 0;
+  const pctHigh = canopyPcts.filter(v => v < 25).length / (canopyPcts.length || 1) * 100;
+
+  // KPI cards
+  document.getElementById('kpi-grid').innerHTML = [
+    { val: ov.total_routes ?? features.length, label: 'Walking Routes Analyzed' },
+    { val: ov.total_schools ?? '—', label: 'Schools Covered' },
+    { val: `${meanCanopy.toFixed(1)}%`, label: 'Mean Canopy Coverage', color: exposureColor(meanCanopy) },
+    { val: `${pctHigh.toFixed(0)}%`, label: 'Routes: High Exposure', color: '#f85149' },
+    { val: `${(ov.pct_adequate_shade ?? ((canopyPcts.filter(v=>v>=50).length/(canopyPcts.length||1))*100)).toFixed(0)}%`, label: 'Routes: Adequate Shade', color: '#3fb950' },
+    { val: '62,274', label: 'Trees in Inventory' },
+  ].map(k => `
+    <div class="dash-card">
+      <h4>${k.label}</h4>
+      <div class="big-number" style="color:${k.color||'var(--accent)'}">${k.val}</div>
+    </div>`).join('');
+
+  // Exposure donut chart
+  const counts = { High: 0, Moderate: 0, Adequate: 0 };
+  features.forEach(f => {
+    const p = f.properties.canopy_pct;
+    if (p < 25) counts.High++;
+    else if (p < 50) counts.Moderate++;
+    else counts.Adequate++;
+  });
+  new Chart(document.getElementById('chart-exposure'), {
+    type: 'doughnut',
+    data: {
+      labels: ['High Exposure', 'Moderate', 'Adequate Shade'],
+      datasets: [{
+        data: [counts.High, counts.Moderate, counts.Adequate],
+        backgroundColor: ['#f85149', '#e3b341', '#3fb950'],
+        borderColor: 'var(--bg-panel)',
+        borderWidth: 2,
+      }],
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: 'bottom', labels: { color: '#8b949e', font: { size: 11 } } },
+      },
+    },
+  });
+
+  // Income ANOVA chart
+  const incomeData = equity.income_anova?.mean_canopy_by_quartile;
+  if (incomeData) {
+    const labels = Object.keys(incomeData);
+    const vals   = Object.values(incomeData);
+    new Chart(document.getElementById('chart-income'), {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [{
+          label: 'Mean Canopy %',
+          data: vals,
+          backgroundColor: vals.map(v => exposureColor(v) + 'bb'),
+          borderColor: vals.map(v => exposureColor(v)),
+          borderWidth: 1,
+          borderRadius: 4,
+        }],
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: { beginAtZero: true, max: 100, ticks: { color: '#8b949e' }, grid: { color: '#30363d' } },
+          x: { ticks: { color: '#8b949e' }, grid: { display: false } },
+        },
+        plugins: { legend: { display: false } },
+      },
+    });
+  }
+
+  // Equity findings
+  const equityCards = document.getElementById('equity-cards');
+  const cards = [];
+
+  if (equity.race_ttest) {
+    const rt = equity.race_ttest;
+    cards.push(`
+      <div class="equity-finding">
+        <h4>Racial Equity in Canopy Access
+          <span class="sig-badge sig-${rt.significant}">${rt.significant ? 'Statistically Significant' : 'Not Significant'}</span>
+        </h4>
+        <p>Routes in predominantly minority neighborhoods have <strong>${rt.mean_canopy_high_minority}% average canopy</strong>,
+        compared to <strong>${rt.mean_canopy_low_minority}%</strong> in less-diverse areas —
+        a gap of <strong>${rt.canopy_gap_pct_points} percentage points</strong>.
+        (t = ${rt.t_statistic}, p = ${rt.p_value})</p>
+      </div>`);
+  }
+
+  if (equity.income_anova) {
+    const ia = equity.income_anova;
+    const q1 = ia.mean_canopy_by_quartile['Q1 (Lowest)'] ?? '—';
+    const q4 = ia.mean_canopy_by_quartile['Q4 (Highest)'] ?? '—';
+    cards.push(`
+      <div class="equity-finding">
+        <h4>Income Quartile Canopy Disparity
+          <span class="sig-badge sig-${ia.significant}">${ia.significant ? 'Statistically Significant' : 'Not Significant'}</span>
+        </h4>
+        <p>Lowest-income neighborhoods (Q1) have <strong>${q1}% mean canopy</strong> vs.
+        <strong>${q4}%</strong> in the wealthiest quartile (Q4).
+        ANOVA: F = ${ia.f_statistic}, p = ${ia.p_value}</p>
+      </div>`);
+  }
+
+  if (!cards.length) {
+    cards.push(`<div class="equity-finding"><h4>Equity Analysis</h4><p style="color:var(--text-muted)">Census demographic data could not be loaded for this session. Run the full pipeline with a Census API key to generate equity statistics.</p></div>`);
+  }
+  equityCards.innerHTML = cards.join('');
+
+  // School table
+  const schools = equity.school_summary || [];
+  document.querySelector('#school-table tbody').innerHTML = schools.slice(0, 30).map(s => `
+    <tr>
+      <td>${s.school_name}</td>
+      <td style="color:${exposureColor(s.avg_canopy)};font-weight:600">${s.avg_canopy}%</td>
+      <td>${s.num_routes}</td>
+      <td>${exposureBadge(s.exposure_class)}</td>
+    </tr>`).join('');
+}
+
+// ── Boot ──────────────────────────────────────────────────────────────────────
+initMap();
+</script>
+</body>
+</html>
